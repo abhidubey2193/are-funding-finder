@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: are-funding-finder
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: node --version
+    startCommand: node scripts/serve.mjs
+    envVars:
+      - { key: NODE_VERSION, value: 26.14.0 }
+      - { key: MAX_CHATS, value: "100" }
+      - { key: MAX_DRAFTS, value: "50" }
+      - { key: OPENAI_API_KEY, sync: false }
+      - { key: OPENAI_BASE_URL, sync: false }
+      - { key: OPENAI_MODEL, sync: false }

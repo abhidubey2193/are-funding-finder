@@ -1,0 +1,151 @@
+1
+00:00:00,252 --> 00:00:07,002
+This is the challenge: how do we make sure that no business in Åre misses funding it could be eligible for?
+
+2
+00:00:07,407 --> 00:00:14,707
+The money is there. But it is spread over many websites, each with its own rules, its own words and its own deadlines.
+
+3
+00:00:15,028 --> 00:00:22,103
+To help local businesses, the municipality would have to know every fund, every company and every deadline.
+
+4
+00:00:23,474 --> 00:00:27,599
+So we built Åre Funding Finder. Public data flows in.
+
+5
+00:00:28,100 --> 00:00:32,600
+The app compares every organisation with the rules of every fund.
+
+6
+00:00:33,100 --> 00:00:36,425
+You at the municipality see who could get what.
+
+7
+00:00:36,925 --> 00:00:39,324
+You reach out to the right companies.
+
+8
+00:00:39,825 --> 00:00:42,475
+They apply, and the funder decides.
+
+9
+00:00:42,974 --> 00:00:46,050
+When it is a yes, the money flows to Åre.
+
+10
+00:00:46,550 --> 00:00:48,699
+Now, let’s see it for real.
+
+11
+00:00:50,659 --> 00:00:55,584
+This is your start page. Grants, tax relief and loans, all in one view.
+
+12
+00:00:55,943 --> 00:01:04,343
+Filter by type, or show only what is open right now. Each card shows what the money is for, how much, and when to apply.
+
+13
+00:01:04,666 --> 00:01:12,691
+And here is the key number for you: how many organisations in Åre may be eligible. Here, it is 1,204.
+
+14
+00:01:13,014 --> 00:01:20,939
+One click shows who they are, so you know who to contact. The scores differ, because they use each company’s annual report.
+
+15
+00:01:21,260 --> 00:01:26,160
+Among the food producers, the chocolate factory comes first. Let’s open it.
+
+16
+00:01:26,893 --> 00:01:33,368
+This is its funding roadmap, built from public records. So you are well prepared before the first call.
+
+17
+00:01:33,722 --> 00:01:39,672
+You see its sales, its 18 employees and its profit, from the latest annual report.
+
+18
+00:01:39,995 --> 00:01:43,970
+On the right are earlier decisions, and the dates to remember.
+
+19
+00:01:44,292 --> 00:01:48,992
+Let’s say the company wants new equipment for 600,000 kronor.
+
+20
+00:01:49,314 --> 00:01:56,764
+The best match gets a confidence score of 78 out of 100, with support of up to 300,000 kronor.
+
+21
+00:01:57,086 --> 00:02:04,536
+First of all, the score is based on the prerequisites for that grant. Here, all seven basic requirements are met.
+
+22
+00:02:04,859 --> 00:02:13,009
+Then it adds the region’s earlier decisions, and the company’s finances. It is not a promise. The funder always decides.
+
+23
+00:02:13,735 --> 00:02:18,385
+Ready to apply? The company clicks Log in with BankID and apply.
+
+24
+00:02:18,730 --> 00:02:23,355
+That takes them to the official website, and they can take it forward from there.
+
+25
+00:02:24,078 --> 00:02:29,003
+Any questions first? Write them in plain English, just as you would say them.
+
+26
+00:02:29,359 --> 00:02:35,684
+You get a nice draft to send to the agency, to check the details. In Swedish too, if you like.
+
+27
+00:02:36,421 --> 00:02:43,821
+For the application itself, describe the plan, and AI writes a first draft. It marks every gap to fill in.
+
+28
+00:02:44,545 --> 00:02:53,170
+You can also look back. This guide company bought equipment or buildings for 2.1 million kronor, and we found no grant for that.
+
+29
+00:02:53,530 --> 00:02:58,705
+That is a question to ask, not a verdict. And a good reason for you to call them.
+
+30
+00:02:59,431 --> 00:03:07,006
+Or let the app help you reach out. Click notify, and the message to the company is already written. You send it yourself.
+
+31
+00:03:07,346 --> 00:03:13,096
+Follow the companies you work with, and see when new support opens or a deadline gets close.
+
+32
+00:03:13,826 --> 00:03:20,451
+Some funding needs a partner. So the app suggests organisations in Åre that you could bring together.
+
+33
+00:03:21,268 --> 00:03:27,993
+You can search all 1,703 organisations, and see the next dates and the latest approvals.
+
+34
+00:03:28,801 --> 00:03:33,901
+And when someone comes to you with just an idea, Check a plan shows what could fit.
+
+35
+00:03:34,634 --> 00:03:40,609
+Need a quick answer? Ask Fjälla, our AI helper. It answers from the same funding list.
+
+36
+00:03:40,931 --> 00:03:43,506
+And everything works in Swedish too.
+
+37
+00:03:44,568 --> 00:03:54,468
+Over 1,700 organisations scanned, and over 1,000 annual reports read. And the same idea could work for every rural municipality.
+
+38
+00:03:54,789 --> 00:03:59,889
+Åre Funding Finder. So no business in Åre misses funding it could have had.

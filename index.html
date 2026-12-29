@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Åre Funding Finder</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header>
+  <nav class="bar" aria-label="Main">
+    <a class="brand" href="#" id="home"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path d="M1 23 12 4l6 9 3-5 10 15z" fill="currentColor"/><path d="m12 4 3.6 5.4-2.2 1.8-1.8-1.6-2 1.6-.9-1z" fill="#f4a261"/></svg><span>Åre Funding Finder</span></a>
+    <div class="views" role="group" aria-label="View"><button type="button" data-view="home">Opportunities</button><button type="button" data-view="scan">Organisations</button><button type="button" data-view="plan">Check a plan</button></div>
+    <div class="languages" role="group" aria-label="Language"><button type="button" data-lang="sv" lang="sv">Svenska</button><button type="button" data-lang="en" lang="en">English</button></div>
+  </nav>
+  <div class="hero" id="hero">
+    <svg class="ridge" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#51608a" d="M0 210 140 165l90 30 130-55 110 50 170-40 140 50 120-50 110-60 70 20 100-82 60 42 50-18 150 118v130H0z"/>
+      <path fill="#f6d9c6" d="m1180 28 60 42 50-18 28 22-28 10-28-12-24 22-26-18-32 22-30-18-22-9z" opacity=".85"/>
+      <path fill="#2f4569" d="M0 240 160 195l140 40 170-80 150 70 160-75 180 85 170-65 160 60 150-45v115H0z"/>
+      <path fill="#f4f7f8" d="M0 282c200-42 380-30 560-14 230 20 420-38 880-6v38H0z"/>
+    </svg>
+    <div class="hero-in">
+      <h1>Funding opportunities in Åre</h1>
+      <p>Every grant, tax relief and loan in one place, with the organisations in Åre that may be eligible for each.</p>
+    </div>
+  </div>
+</header>
+<main id="start"><div id="opps"></div></main>
+<main id="fund" hidden><div id="fund-out"></div></main>
+<main id="scan" hidden>
+  <div class="home" id="scan-home">
+    <section aria-labelledby="list-title">
+      <div class="list-head"><h1 id="list-title">Companies and associations</h1><p id="scan-count" class="quiet" role="status"></p></div>
+      <form id="scan-filters" aria-label="Find an organisation">
+        <label class="search"><span>Company name or organisation number</span><input id="scan-text" type="search" autocomplete="off" spellcheck="false"></label>
+      </form>
+      <div class="filters">
+        <label><span>Main activity</span> <select id="scan-sector"></select></label>
+        <label class="check"><input id="scan-support" type="checkbox"> <span>Has a known support case</span></label>
+      </div>
+      <ul id="scan-list"></ul>
+      <button type="button" id="scan-more">Show more</button>
+    </section>
+    <aside id="scan-aside"></aside>
+  </div>
+  <div id="scan-out" hidden></div>
+</main>
+<dialog id="apply" aria-labelledby="apply-title"></dialog>
+<main id="plan" hidden>
+  <h1 class="plan-title">Check a plan</h1>
+  <form id="profile" aria-label="Your profile">
+    <div class="examples"><span>Try an example:</span>
+      <button type="button" data-example="cafe">Café hiring</button>
+      <button type="button" data-example="event">Café with an event idea</button>
+      <button type="button" data-example="cheese">Food producer</button>
+      <button type="button" data-example="village">Village association</button>
+    </div>
+    <label>Who is applying?
+      <select name="type"><option value="">Choose</option><option value="company">Existing business</option><option value="starting">Business not registered yet</option><option value="association">Association with organisation number</option><option value="group">Village group without organisation number</option><option value="public">Public body or other organisation</option></select></label>
+    <label>Where?
+      <select name="location"><option value="">Choose</option><option value="are">Åre municipality</option><option value="jamtland">Elsewhere in Jämtland county</option><option value="outside">Outside the county</option></select></label>
+    <label>Main activity
+      <select name="sector"><option value="">Choose</option><option value="restaurant">Café or restaurant</option><option value="tourism">Accommodation or tourism</option><option value="foodmaking">Food processing</option><option value="farming">Farming, fishing or aquaculture</option><option value="grocery">Grocery or fuel</option><option value="retail">Other shop</option><option value="craft">Manufacturing or crafts</option><option value="construction">Construction</option><option value="transport">Transport, steel or coal</option><option value="tech">Tech or consulting</option><option value="care">Care or schooling</option><option value="property">Letting premises</option><option value="finance">Finance or insurance</option><option value="culture">Culture or sport</option><option value="other">Other</option></select></label>
+    <fieldset><legend>What do you want to fund?</legend>
+      <div class="needs" id="needs"></div></fieldset>
+    <label>Planned cost, SEK <input name="budget" type="number" min="0" step="1000" inputmode="numeric"></label>
+    <label>Have you ordered or started?
+      <select name="started"><option value="">Choose</option><option value="no">No</option><option value="yes">Yes</option></select></label>
+    <label>Do you have a partner who also benefits?
+      <select name="partner"><option value="">Choose</option><option value="yes">Yes</option><option value="no">Not yet</option></select></label>
+    <div id="company-fields">
+      <label>Legal form
+        <select name="legalForm"><option value="">Choose</option><option value="ab">Limited company (AB)</option><option value="sole">Sole trader</option><option value="other">Other</option></select></label>
+      <label>Employees today <input name="employees" type="number" min="0" step="1" inputmode="numeric"></label>
+      <label>Total monthly pay before tax, SEK <input name="payroll" type="number" min="0" step="1000" inputmode="numeric"></label>
+      <label id="salary-field">New employee’s monthly pay, SEK <input name="newSalary" type="number" min="0" step="1000" inputmode="numeric"></label>
+    </div>
+    <p class="quiet">Your answers stay on this device. Do not enter names or ID numbers.</p>
+    <button type="button" id="clear">Clear answers</button>
+  </form>
+  <section id="results" aria-label="Results"><p id="summary" role="status"></p><div id="groups"></div></section>
+</main>
+<footer>
+  <p>This is guidance, not a decision. The funder decides, and the official page always applies. A hackathon prototype, not a service from Åre kommun.</p>
+  <p><a href="review.html">Review catalogue updates</a></p>
+</footer>
+<script src="src/i18n.js"></script>
+<script src="src/imported.js"></script>
+<script src="src/funding.js"></script>
+<script src="src/matcher.js"></script>
+<script src="src/login.js"></script>
+<script src="src/partners.js"></script>
+<script src="src/teams.js"></script>
+<script src="src/decisions.js"></script>
+<script src="src/grants.js"></script>
+<script src="src/companies.js"></script>
+<script src="src/reports.js"></script>
+<script src="src/scan.js"></script>
+<script src="src/app.js"></script>
+<script src="src/notify.js"></script>
+<script src="src/follow.js"></script>
+<script src="src/home.js"></script>
+<script src="src/scan-app.js"></script>
+<script src="src/chat.js"></script>
+</body>
+</html>

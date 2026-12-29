@@ -1,0 +1,11 @@
+{
+  "name": "are-funding-finder",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env scripts/serve.mjs --daily",
+    "test": "node --test",
+    "check-sources": "node scripts/check-sources.mjs",
+    "update": "node --env-file=.env scripts/update.mjs"
+  }
+}
