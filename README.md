@@ -1,6 +1,6 @@
 # Åre Funding Finder
 
-A prototype for the Smart Åre Hackathon challenge "Funding for Åre". It scans 1,703 companies and associations from public records and gives each one a funding roadmap, with no questionnaire. "Check a plan" is an optional form for testing a specific plan.
+A prototype for the Smart Åre Hackathon challenge "Funding for Åre". It scans 1,703 companies and associations from public records and gives each one a funding roadmap, with no questionnaire. "Find matching funding" is an optional form for testing a specific plan.
 
 Run `npm start` and open http://localhost:4173. There is nothing to install. It needs a `.env` file like `.env.example`. You can also open `index.html` directly, but then application drafts do not work.
 
@@ -70,7 +70,7 @@ Included: limited companies, economic associations and non-profit associations w
 - `src/funding.js`: 37 hand-read entries, each with rules, dates, official links and exact phrases from the sources.
 - `src/matcher.js`: fixed rules, no AI. A failed rule excludes an entry. An unanswered one is shown as something to check.
 - `src/i18n.js`: all Swedish text, keyed by the English text. The page follows the browser language until someone picks one. `npm test` fails if a translation is missing.
-- `src/teams.js`: partners for joint applications. Company pages suggest real organisations, using only public records: same town, company plus association, same activity, earlier support, and research or food industry codes. Organisations that opted out of advertising are never suggested, and nobody is contacted. "Check a plan" still uses the made-up partners in `src/partners.js`.
+- `src/teams.js`: partners for joint applications. Company pages suggest real organisations, using only public records. A partner must have the same or a related activity (the `RELATED` table, one reason per pair), or complementary skills for the food innovation call: 4 points each. Same town, company plus association and earlier support add 1 point each, so they only rank partners that are already relevant. Weak matches are left out, so a page can show fewer than four partners or none. Organisations that opted out of advertising are never suggested, and nobody is contacted. "Find matching funding" still uses the made-up partners in `src/partners.js`.
 - Closed rounds are never shown as open. Open entries drop to "confirm" when our information is more than 30 days old.
 
 After re-reading the sources, update the entries and the `CHECKED` date in `src/funding.js`. A passing source check does not catch new conditions, so do not change the date on that alone.
@@ -86,5 +86,6 @@ After re-reading the sources, update the entries and the `CHECKED` date in `src/
 - Not every fund is covered. The EU Funding and Tenders portal, most farm investment support and the national foundations listed on are.se are left out.
 - Turnover, earlier state aid and staff history are listed as conditions but not asked about.
 - Partner matching covers the three Leader supports and the food innovation call, not every joint fund.
+- Related activities are our own judgement, not a rule from any funder. Associations with the broad SNI code 949 count as local associations, although some have another purpose. Organisations registered as "Other" with any other code usually get no partner suggestions.
 - The Swedish text has not been reviewed by a native speaker or by any funder.
 - No funder has reviewed the rules.

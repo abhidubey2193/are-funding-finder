@@ -48,6 +48,32 @@
   // ---- Real organisations, from public records only ----
   // The register cannot show shared goals or interest, so a suggestion only says what the records show.
   const facts = (c) => [...(isFood(c) ? ['farmfood'] : []), ...(c.sni.some((s) => /^72/.test(s)) ? ['research'] : [])];
+  // Activities that could plausibly share a project, with the reason shown on the page. Sector keys come from scan.js.
+  // 'local' is an association that the register only calls "other member organisation" (SNI 949). That code is broad:
+  // it holds heritage societies and village groups, but also unrelated ones, so two of them do not count as the same activity.
+  const RELATED = [
+    ['culture', 'tourism', 'Events bring overnight guests'],
+    ['culture', 'restaurant', 'Events need food and drink'],
+    ['tourism', 'restaurant', 'They can serve the same visitors'],
+    ['tourism', 'farming', 'Farms can offer visits and stays'],
+    ['tourism', 'foodmaking', 'Visitors can be offered local food'],
+    ['farming', 'foodmaking', 'Raw materials from farming can become food products'],
+    ['farming', 'restaurant', 'Local produce can go on the menu'],
+    ['farming', 'grocery', 'Local produce can be sold in the shop'],
+    ['foodmaking', 'restaurant', 'Locally made food can go on the menu'],
+    ['foodmaking', 'grocery', 'Locally made food can be sold in the shop'],
+    ['craft', 'retail', 'Makers need places to sell'],
+    ['craft', 'construction', 'Manufactured parts can be used in building'],
+    ['construction', 'property', 'Premises need building work and repairs'],
+    ['local', 'culture', 'Local associations can arrange activities together with culture and sport'],
+    ['local', 'tourism', 'Local associations can help create things for visitors to do'],
+    ['local', 'restaurant', 'Local gatherings need food and drink'],
+    ['local', 'grocery', 'A local shop can also be a meeting place'],
+    ['local', 'farming', 'Farms can be part of local activities'],
+    ['local', 'foodmaking', 'Local activities can show and sell local food'],
+  ];
+  const activity = (c) => (c.sector === 'other' && c.form === 'ideell' && /^949/.test(c.sni[0]) ? 'local' : c.sector);
+  const related = (a, b) => RELATED.find(([x, y]) => (x === a && y === b) || (x === b && y === a))?.[2];
   const spread = (s) => { let h = 7; for (const x of s) h = (h * 31 + x.charCodeAt(0)) % 100003; return h; }; // so ties do not always favour names early in the alphabet
   // `overview` comes from Scan.overview. `needs` is what the user has said they want to fund, if anything.
   function real(c, companies, overview, { needs = [], supported = new Set(), max = 4 } = {}) {
@@ -58,26 +84,26 @@
     const all = [];
     for (const p of companies) {
       if (p.org === c.org || !p.local || p.noAds || !p.sector) continue;
-      const joint = funds.map((o) => {
+      let joint = funds.map((o) => {
         if (o.entry.team === 'innovation' && new Set([...facts(c), ...facts(p)]).size < 2) return null;
         const lead = o.can.has(c.org) ? 'user' : o.can.has(p.org) ? 'partner' : null;
         return lead && { entry: o.entry, status: o.status, lead };
       }).filter(Boolean);
+      // A partner needs the same or a related activity, or the skills the food innovation call asks for.
+      const same = p.sector === c.sector && p.sector !== 'other', why = same ? null : related(activity(c), activity(p));
+      if (!same && !why) joint = joint.filter((f) => f.entry.team === 'innovation');
       if (!joint.length) continue;
-      const mixed = (c.form === 'ideell') !== (p.form === 'ideell'), reasons = [];
+      const reasons = [];
+      if (same) reasons.push([4, 'sector']);
+      if (why) reasons.push([4, 'related']);
       if (joint.some((f) => f.entry.team === 'innovation')) reasons.push([4, 'skills']);
-      if (p.town === c.town) reasons.push([2, 'town']);
-      if (mixed) reasons.push([2, 'mixed']);
-      if (p.sector === c.sector && p.sector !== 'other') reasons.push([1, 'sector']);
+      // These only rank partners that are already relevant. Together they weigh less than one reason above.
+      if (p.town === c.town) reasons.push([1, 'town']);
+      if ((c.form === 'ideell') !== (p.form === 'ideell')) reasons.push([1, 'mixed']);
       if (supported.has(p.org)) reasons.push([1, 'supported']);
-      if (reasons.length) all.push({ partner: p, reasons: reasons.map((r) => r[1]), points: reasons.reduce((n, r) => n + r[0], 0), funds: joint, tie: spread(c.org + p.org) });
+      all.push({ partner: p, reasons: reasons.map((r) => r[1]), why, points: reasons.reduce((n, r) => n + r[0], 0), funds: joint, tie: spread(c.org + p.org) });
     }
-    all.sort((a, b) => b.points - a.points || a.tie - b.tie || a.partner.org.localeCompare(b.partner.org));
-    // Different activities first, so the list is not four of the same kind.
-    const picked = [], used = new Set();
-    for (const s of all) if (picked.length < max && !used.has(s.partner.sector)) { used.add(s.partner.sector); picked.push(s); }
-    for (const s of all) if (picked.length < max && !picked.includes(s)) picked.push(s);
-    return picked.sort((a, b) => b.points - a.points);
+    return all.sort((a, b) => b.points - a.points || a.tie - b.tie || a.partner.org.localeCompare(b.partner.org)).slice(0, max);
   }
-  globalThis.Teams = { suggest, real };
+  globalThis.Teams = { suggest, real, RELATED };
 })();

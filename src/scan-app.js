@@ -79,16 +79,24 @@
   // ---- Possible partners ----
   function partnerSection(c) {
     const found = globalThis.Teams.real(c, companies, overview(), { needs: answers.needs, supported });
-    if (!found.length) return null;
+    const chosen = !!answers.needs?.length;
+    if (!found.length) {
+      if (!c.local) return null;
+      const wrongNeeds = chosen && globalThis.Teams.real(c, companies, overview(), { supported }).length;
+      return el('section', { className: 'ranking', id: 'real-partners' }, el('h3', { textContent: t('Possible partners in Åre') }),
+        wrongNeeds ? quiet(t('None of the joint support we cover fits what you chose to fund. Change your choices to see possible partners.')) : el('p', { className: 'quiet' }, t('The public records do not tell us enough to suggest a partner with the same or a related activity. The Leader Grogrund office can help you find a partner.'), ' ', link('https://leadergrogrund.se/kom-igang/', 'Leader Grogrund')));
+    }
     const REASON = {
       skills: () => t('Together you have two of the skills the food innovation call asks for: farming or food, and research'), town: (p) => t('Also based in {town}', { town: town(p.town) }),
-      mixed: () => t('A company and an association can reach different groups'), sector: (p) => t('Same main activity: {sector}', { sector: sectorLabel(p.sector) }), supported: () => t('Has been granted public support before'),
+      mixed: () => t('A company and an association can reach different groups'), related: (p, why) => t(why), sector: (p) => t('Same main activity: {sector}', { sector: sectorLabel(p.sector) }), supported: () => t('Has been granted public support before'),
     };
     return el('section', { className: 'ranking', id: 'real-partners' }, el('h3', { textContent: t('Possible partners in Åre') }),
       quiet(t('Some support needs a partner. These are real organisations picked from public records. They have not been asked and may not be interested. Ask if they would also benefit, because the funder requires it.')),
-      el('ul', { className: 'mates' }, ...found.map(({ partner: p, reasons, funds }) => el('li', { className: 'fund' },
-        el('div', {}, el('h4', {}, el('a', { href: `#${p.org}`, textContent: p.name })), el('p', { className: 'meta', textContent: `${sectorLabel(p.sector)} · ${town(p.town)}` })),
-        list(reasons.map((x) => REASON[x](p)), 'yes'),
+      chosen ? null : el('div', { className: 'ask-needs' }, quiet(t('Choose what you want to fund to get sharper suggestions.')), button(t('Choose what to fund'), () => { const box = $('scan-out').querySelector('.purpose input'); box.closest('.purpose').scrollIntoView(); box.focus({ preventScroll: true }); })),
+      quiet(t('Points come from public records only. The same or a related activity, or complementary skills for the food innovation call, counts most. Same town, company plus association and earlier support add a little. Points do not show whether a joint project makes sense.')),
+      el('ul', { className: 'mates' }, ...found.map(({ partner: p, reasons, why, points, funds }) => el('li', { className: 'fund' },
+        el('div', {}, el('h4', {}, el('a', { href: `#${p.org}`, textContent: p.name })), el('p', { className: 'meta', textContent: `${sectorLabel(p.sector)} · ${town(p.town)}` }), el('p', { className: 'meta', textContent: t('Match points: {points}', { points }) })),
+        list(reasons.map((x) => REASON[x](p, why)), 'yes'),
         el('div', {}, el('h5', { textContent: t('You could look into together') }), ...['user', 'partner'].map((lead) => {
           const of = funds.filter((f) => f.lead === lead);
           return of.length ? el('p', {}, ...of.flatMap((f, i) => [i ? ', ' : '', link(f.entry.url, fundName(f.entry))]), `. ${t(lead === 'user' ? 'You could lead the application.' : 'They would lead the application.')}`) : null;

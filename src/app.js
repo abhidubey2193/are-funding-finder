@@ -123,7 +123,7 @@
     try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* private mode */ }
     const summary = document.getElementById('summary'), groups = document.getElementById('groups');
     if (!p.type || !p.needs.length) {
-      summary.textContent = t('Choose who is applying and what you want to fund to see matches.');
+      summary.textContent = t('Enter details about the organisation and its planned activities to identify funding opportunities it may be eligible for.');
       groups.replaceChildren();
       return;
     }
